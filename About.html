@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About — Dr. David</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#071428;--card:#061229;--muted:#cbd5e1}
+    *{box-sizing:border-box;font-family:'Poppins',sans-serif}
+    body{margin:0;background:linear-gradient(180deg,#041224,#071428);color:var(--muted)}
+    header{padding:22px;text-align:center;color:#fff}
+    nav ul{display:flex;gap:18px;justify-content:center;list-style:none;padding:0;margin:8px 0 0}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px}
+    .container{max-width:900px;margin:18px auto;padding:18px}
+    .bio-card{background:var(--card);padding:20px;border-radius:12px}
+    .bio-grid{display:grid;grid-template-columns:180px 1fr;gap:16px;align-items:start}
+    .avatar{border-radius:10px;overflow:hidden}
+    img{width:100%;height:100%;object-fit:cover;display:block}
+    .facts{margin-top:12px;color:#9fc7da}
+    footer{text-align:center;padding:18px;color:#8eaec1}
+    @media (max-width:700px){.bio-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div style="font-weight:800;font-size:22px">Dr. David Clinic</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="Services.html">Services</a></li>
+        <li><a href="About.html">About</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+        <li><a href="Appointment.html">Appointment</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="bio-card">
+      <div class="bio-grid">
+        <div class="avatar">
+          <img src="https://source.unsplash.com/collection/542909/400x400" alt="Dr David portrait">
+        </div>
+        <div>
+          <h1 style="margin:0;color:white">Dr. David</h1>
+          <p style="margin:6px 0;color:#bcd7e6">PhD (DOW University) — Clinical Psychologist • Age 35</p>
+
+          <p>
+            Dr. David completed his PhD in Clinical Psychology from DOW University. Over the past decade he has worked
+            with individuals and couples across a wide range of concerns — anxiety, mood disorders, relationship conflicts,
+            and life transitions. He combines cognitive behavioral therapy, mindfulness, and practical skills training to help
+            clients find measurable improvement in mood and functioning.
+          </p>
+
+          <p class="facts">
+            <strong>Education:</strong> PhD (Clinical Psychology), DOW University.<br>
+            <strong>Experience:</strong> 10+ years in clinical practice, hospital consultation, and community outreach.<br>
+            <strong>Approach:</strong> Warm, evidence-based, goal-focused therapy.
+          </p>
+
+          <h3 style="color:white;margin-top:12px">A short fictional story</h3>
+          <p style="color:#bcd7e6">
+            As a child, Dr. David grew fascinated by how people responded to adversity — watching a neighbor rebuild life after loss
+            sparked a lifelong interest in resilience. During university he volunteered at a crisis helpline, which cemented his commitment
+            to clinical work. He later pursued research and clinical training, believing that strong science and human connection must go together.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>© <span id="yr3"></span> Dr. David Clinic — About</footer>
+
+  <script>
+    document.getElementById('yr3').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

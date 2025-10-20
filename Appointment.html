@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Book Appointment — Dr. David Clinic</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#071428;--card:#061229;--muted:#cbd5e1;--accent:#7dd3fc}
+    *{box-sizing:border-box;font-family:'Poppins',sans-serif}
+    body{margin:0;background:linear-gradient(180deg,#041224,#071428);color:var(--muted)}
+    header{padding:22px;text-align:center;color:#fff}
+    nav ul{display:flex;gap:18px;justify-content:center;list-style:none;padding:0;margin:8px 0 0}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px}
+    .container{max-width:1000px;margin:18px auto;padding:18px}
+    .form-card{background:var(--card);padding:20px;border-radius:12px}
+    .row{display:flex;gap:12px}
+    .col{flex:1}
+    label{display:block;margin-top:8px;font-weight:600;color:#bcd7e6}
+    input,select,textarea{width:100%;padding:10px;border-radius:8px;border:none;background:#081726;color:var(--muted);margin-top:6px}
+    .btn{margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--accent);border:none;font-weight:700}
+    .schedule{margin-top:18px;overflow:auto;background:#071a28;padding:12px;border-radius:10px}
+    table{width:100%;border-collapse:collapse;color:var(--muted)}
+    th,td{padding:8px;border-bottom:1px dashed rgba(255,255,255,0.03);text-align:left}
+    .note{font-size:13px;color:#9fc7da;margin-top:8px}
+    footer{text-align:center;padding:18px;color:#8eaec1;margin-top:18px}
+    @media (max-width:800px){.row{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header>
+    <div style="font-weight:800;font-size:22px">Dr. David Clinic</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="Services.html">Services</a></li>
+        <li><a href="About.html">About</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+        <li><a href="Appointment.html">Appointment</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="form-card">
+      <h1 style="margin:0;color:white">Book an appointment</h1>
+      <p style="color:#9fc7da;margin:6px 0 12px">Complete the form below. This is a demo form — submissions are handled client-side.</p>
+
+      <form id="apptForm" novalidate>
+        <div class="row">
+          <div class="col">
+            <label>Full name</label>
+            <input type="text" id="fullname" required placeholder="Your full name">
+          </div>
+          <div class="col">
+            <label>Email</label>
+            <input type="email" id="email" required placeholder="you@example.com">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <label>Phone</label>
+            <input type="tel" id="phone" required placeholder="+92 3xx xxxxxx">
+          </div>
+          <div class="col">
+            <label>Session type</label>
+            <select id="sessionType" required>
+              <option value="">Choose a session</option>
+              <option>Initial assessment (50 min)</option>
+              <option>Follow-up (45 min)</option>
+              <option>Couples session (60 min)</option>
+              <option>Child/adolescent (45 min)</option>
+              <option>Online/Telehealth</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <label>Preferred date</label>
+            <input type="date" id="date" required>
+          </div>
+          <div class="col">
+            <label>Preferred time</label>
+            <input type="time" id="time" required>
+          </div>
+        </div>
+
+        <label>Concise reason / goals for therapy (optional)</label>
+        <textarea id="notes" rows="4" placeholder="Brief note (anxiety, relationship, etc.)"></textarea>
+
+        <label>Preferred contact method</label>
+        <select id="contactMethod" required>
+          <option>Phone</option>
+          <option>Email</option>
+          <option>WhatsApp</option>
+        </select>
+
+        <div style="margin-top:10px">
+          <label><input type="checkbox" id="agree" required> I confirm this is my information and I consent to be contacted about the appointment.</label>
+        </div>
+
+        <button class="btn" type="submit">Request Appointment</button>
+        <div id="formMsg" class="note"></div>
+      </form>
+
+      <div class="schedule">
+        <h3 style="color:white;margin:0 0 8px">24-hour schedule (example)</h3>
+        <p style="margin:0 0 10px;color:#9fc7da">Clinic operates 24/7 by appointment. Below is an hourly schedule template (fictional).</p>
+
+        <table>
+          <thead>
+            <tr><th>Time (24h)</th><th>Availability</th><th>Notes</th></tr>
+          </thead>
+          <tbody id="scheduleBody"></tbody>
+        </table>
+
+        <div class="note">Note: This schedule is illustrative. Final appointment confirmation will include exact slot and session length.</div>
+      </div>
+    </div>
+  </main>
+
+  <footer>© <span id="yr5"></span> Dr. David Clinic — Appointment</footer>
+
+  <script>
+    document.getElementById('yr5').textContent = new Date().getFullYear();
+
+    // Build 24-hour schedule rows
+    const scheduleBody = document.getElementById('scheduleBody');
+    for(let h=0; h<24; h++){
+      const tr = document.createElement('tr');
+      const hour = (h<10? '0':'') + h + ':00';
+      const avail = (h>=8 && h<=20) ? 'Preferred hours' : 'By request (overnight)';
+      const notes = (h>=8 && h<=20) ? 'Standard slots available' : 'Limited staff — telehealth recommended';
+      tr.innerHTML = `<td>${hour}</td><td>${avail}</td><td>${notes}</td>`;
+      scheduleBody.appendChild(tr);
+    }
+
+    // Form handling + validation
+    document.getElementById('apptForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('fullname').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const date = document.getElementById('date').value;
+      const time = document.getElementById('time').value;
+      const agree = document.getElementById('agree').checked;
+
+      if(!name || !email || !phone || !date || !time || !agree){
+        document.getElementById('formMsg').textContent = 'Please fill all required fields and agree to contact.';
+        return;
+      }
+
+      // Simple datetime check (no past booking)
+      const selected = new Date(date + 'T' + time);
+      const now = new Date();
+      if(selected < now){
+        document.getElementById('formMsg').textContent = 'Please choose a future date/time.';
+        return;
+      }
+
+      // Demo "submit" — in a real project you'd POST to server here
+      document.getElementById('formMsg').textContent = 'Appointment request submitted (demo). You will receive an email/phone confirmation soon.';
+      this.reset();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dr. David Clinic — Services</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#071028;--muted:#cbd5e1;--card:#061322;--accent:#7dd3fc}
+    *{box-sizing:border-box;font-family:'Poppins',sans-serif}
+    body{margin:0;background:linear-gradient(180deg,#041224,#071428);color:var(--muted)}
+    header{padding:24px;text-align:center;color:#fff}
+    nav ul{display:flex;gap:18px;justify-content:center;list-style:none;padding:0;margin:8px 0 0}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px}
+    nav a:hover{background:rgba(255,255,255,0.03);color:var(--accent)}
+    .container{max-width:1100px;margin:20px auto;padding:20px}
+    .grid{display:grid;grid-template-columns:1fr 420px;gap:20px}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.6)}
+    h1{color:white;margin:0 0 10px}
+    ul.service-list{padding-left:18px}
+    li.service{margin-bottom:10px}
+    .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .leg-item{padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.02)}
+    footer{text-align:center;padding:18px;color:#8eaec1}
+    @media (max-width:900px){.grid{grid-template-columns:1fr}}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <div style="font-weight:800;font-size:22px">Dr. David Clinic</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="Services.html">Services</a></li>
+        <li><a href="About.html">About</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+        <li><a href="Appointment.html">Appointment</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <div class="card">
+        <h1>Services offered</h1>
+        <p style="color:#9fc7da;margin-top:0">Below are common services provided by Dr. David. (Fictional list created for the project.)</p>
+        <ul class="service-list">
+          <li class="service"><strong>Cognitive Behavioral Therapy (CBT)</strong> — Short-term therapy focused on changing unhelpful thoughts and behaviors.</li>
+          <li class="service"><strong>Individual Therapy</strong> — Anxiety, depression, stress management, life transitions.</li>
+          <li class="service"><strong>Couples & Relationship Therapy</strong> — Improving communication and resolving conflicts.</li>
+          <li class="service"><strong>Child & Adolescent Support</strong> — Age-appropriate therapy and parent guidance.</li>
+          <li class="service"><strong>Mindfulness & Stress Reduction</strong> — Training in mindfulness, relaxation techniques.</li>
+          <li class="service"><strong>Psychoeducation & Workshops</strong> — Small group workshops on coping strategies.</li>
+        </ul>
+
+        <h3 style="margin-top:18px;color:white">Who benefits?</h3>
+        <p style="color:#bcd7e6">Adults, adolescents, couples, and families seeking practical, evidence-based help.</p>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:18px">
+          <h2 style="color:white;margin:0 0 10px">Service distribution</h2>
+          <canvas id="servicesChart" width="400" height="300"></canvas>
+          <div class="legend" id="legend"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 8px">Pricing (example)</h3>
+          <p style="margin:0 0 6px">Initial assessment (50 min) — PKR 6,000</p>
+          <p style="margin:0">Follow-up session (45 min) — PKR 4,000</p>
+          <div style="margin-top:10px;font-size:13px;color:#9fc7da">Insurance & sliding scale may be available. All prices fictional for demo.</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>© <span id="yr2"></span> Dr. David Clinic — Services page</footer>
+
+  <script>
+    document.getElementById('yr2').textContent = new Date().getFullYear();
+
+    // Sample service distribution data (fictional)
+    const data = {
+      labels: ['CBT','Individual Therapy','Couples','Child/Adol','Mindfulness','Workshops'],
+      datasets: [{
+        label: 'Service share',
+        data: [28, 30, 12, 10, 12, 8],
+        backgroundColor: [
+          'rgba(125,211,252,0.95)',
+          'rgba(99,102,241,0.95)',
+          'rgba(139,92,246,0.9)',
+          'rgba(16,185,129,0.9)',
+          'rgba(250,202,21,0.9)',
+          'rgba(244,63,94,0.9)'
+        ],
+        borderWidth: 0
+      }]
+    };
+
+    const config = {
+      type: 'doughnut',
+      data,
+      options: {
+        plugins: {
+          legend: { display: false },
+          tooltip: { enabled: true }
+        },
+        cutout: '55%'
+      }
+    };
+
+    const myChart = new Chart(
+      document.getElementById('servicesChart'),
+      config
+    );
+
+    // Build simple legend
+    const legendEl = document.getElementById('legend');
+    data.labels.forEach((label, i) => {
+      const color = data.datasets[0].backgroundColor[i];
+      const value = data.datasets[0].data[i];
+      const item = document.createElement('div');
+      item.className = 'leg-item';
+      item.innerHTML = `<span style="display:inline-block;width:12px;height:12px;background:${color};border-radius:3px;margin-right:8px;vertical-align:middle"></span>
+                        ${label} — ${value}%`;
+      legendEl.appendChild(item);
+    });
+  </script>
+</body>
+</html>
