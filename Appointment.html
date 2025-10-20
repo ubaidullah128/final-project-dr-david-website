@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Book Appointment — Dr. David Clinic</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
   <style>
     :root{--bg:#071428;--card:#061229;--muted:#cbd5e1;--accent:#7dd3fc}
     *{box-sizing:border-box;font-family:'Poppins',sans-serif}
@@ -50,22 +51,22 @@
         <div class="row">
           <div class="col">
             <label>Full name</label>
-            <input type="text" id="fullname" required placeholder="Your full name">
+            <input type="text" id="fullname" required placeholder="Your full name"  class="border" >
           </div>
           <div class="col">
             <label>Email</label>
-            <input type="email" id="email" required placeholder="you@example.com">
+            <input type="email" id="email" required placeholder="you@example.com"  class="border" >
           </div>
         </div>
 
         <div class="row">
           <div class="col">
             <label>Phone</label>
-            <input type="tel" id="phone" required placeholder="+92 3xx xxxxxx">
+            <input type="tel" id="phone" required placeholder="+92 3xx xxxxxx"  class="border" >
           </div>
           <div class="col">
             <label>Session type</label>
-            <select id="sessionType" required>
+            <select id="sessionType" required class="border">
               <option value="">Choose a session</option>
               <option>Initial assessment (50 min)</option>
               <option>Follow-up (45 min)</option>
@@ -79,26 +80,26 @@
         <div class="row">
           <div class="col">
             <label>Preferred date</label>
-            <input type="date" id="date" required>
+            <input type="date" id="date" required  class="border" >
           </div>
           <div class="col">
             <label>Preferred time</label>
-            <input type="time" id="time" required>
+            <input type="time" id="time" required  class="border" >
           </div>
         </div>
 
         <label>Concise reason / goals for therapy (optional)</label>
-        <textarea id="notes" rows="4" placeholder="Brief note (anxiety, relationship, etc.)"></textarea>
+        <textarea id="notes" rows="4" placeholder="Brief note (anxiety, relationship, etc.)"  class="border" ></textarea>
 
         <label>Preferred contact method</label>
-        <select id="contactMethod" required>
+        <select id="contactMethod" required class="border">
           <option>Phone</option>
           <option>Email</option>
           <option>WhatsApp</option>
         </select>
 
         <div style="margin-top:10px">
-          <label><input type="checkbox" id="agree" required> I confirm this is my information and I consent to be contacted about the appointment.</label>
+          <label><input type="checkbox" id="agree" required  class="border" > I confirm this is my information and I consent to be contacted about the appointment.</label>
         </div>
 
         <button class="btn" type="submit">Request Appointment</button>
@@ -107,7 +108,7 @@
 
       <div class="schedule">
         <h3 style="color:white;margin:0 0 8px">24-hour schedule (example)</h3>
-        <p style="margin:0 0 10px;color:#9fc7da">Clinic operates 24/7 by appointment. Below is an hourly schedule template (fictional).</p>
+        <p style="margin:0 0 10px;color:#9fc7da">Clinic operates 24/7 by appointment. Below is an hourly schedule template .</p>
 
         <table>
           <thead>

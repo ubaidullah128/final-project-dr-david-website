@@ -1,25 +1,95 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Contact — Dr. David Clinic</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
-    :root{--bg:#071428;--card:#061229;--muted:#cbd5e1;--accent:#7dd3fc}
-    *{box-sizing:border-box;font-family:'Poppins',sans-serif}
-    body{margin:0;background:linear-gradient(180deg,#041224,#071428);color:var(--muted)}
-    header{padding:22px;text-align:center;color:#fff}
-    nav ul{display:flex;gap:18px;justify-content:center;list-style:none;padding:0;margin:8px 0 0}
-    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px}
-    .container{max-width:1000px;margin:18px auto;padding:18px}
-    .grid{display:grid;grid-template-columns:1fr 380px;gap:18px}
-    .card{background:var(--card);padding:18px;border-radius:12px}
-    .map{height:250px;background:linear-gradient(90deg,#0b2a3a,#06202b);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#7fd8ff}
-    footer{text-align:center;padding:18px;color:#8eaec1}
-    @media (max-width:900px){.grid{grid-template-columns:1fr}}
+    :root {
+      --bg: #071428;
+      --card: #061229;
+      --muted: #cbd5e1;
+      --accent: #7dd3fc
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #041224, #071428);
+      color: var(--muted)
+    }
+
+    header {
+      padding: 22px;
+      text-align: center;
+      color: #fff
+    }
+
+    nav ul {
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 10px
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 18px auto;
+      padding: 18px
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 18px
+    }
+
+    .card {
+      background: var(--card);
+      padding: 18px;
+      border-radius: 12px
+    }
+
+    .map {
+      height: 250px;
+      background: linear-gradient(90deg, #0b2a3a, #06202b);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #7fd8ff
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px;
+      color: #8eaec1
+    }
+
+    @media (max-width:900px) {
+      .grid {
+        grid-template-columns: 1fr
+      }
+    }
   </style>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <header>
     <div style="font-weight:800;font-size:22px">Dr. David Clinic</div>
@@ -38,7 +108,8 @@
     <div class="grid">
       <div class="card">
         <h1 style="margin:0;color:white">Get in touch</h1>
-        <p style="color:#9fc7da">For appointments or questions, use the form on the Appointment page or contact via phone/email below.</p>
+        <p style="color:#9fc7da">For appointments or questions, use the form on the Appointment page or contact via
+          phone/email below.</p>
 
         <div style="margin-top:12px">
           <p><strong>Phone:</strong> +92 300 1234567</p>
@@ -46,7 +117,7 @@
           <p><strong>Address:</strong> Suite 12, MindCare Building, Clifton, Karachi (fictional)</p>
         </div>
 
-        <h3 style="color:white;margin-top:10px">Office hours (example)</h3>
+        <h3 style="color:white;margin-top:10px">Office hours </h3>
         <p style="margin:0">Mon–Sun: 24-hour service (appointments available round-the-clock by request)</p>
       </div>
 
@@ -55,19 +126,27 @@
           <h3 style="margin:0;color:white">Quick contact form</h3>
           <form id="quickContact" style="margin-top:8px">
             <label style="display:block;margin-top:8px">Name</label>
-            <input type="text" name="name" required style="width:100%;padding:10px;border-radius:8px;border:none;background:#081726;color:var(--muted)">
+            <input type="text" name="name" required
+              style="width:100%;padding:10px;border-radius:8px;;background:#081726;color:var(--muted)" class="border" placeholder="Enter Your Name">
             <label style="display:block;margin-top:8px">Email</label>
-            <input type="email" name="email" required style="width:100%;padding:10px;border-radius:8px;border:none;background:#081726;color:var(--muted)">
+            <input type="email" name="email" required
+              style="width:100%;padding:10px;border-radius:8px;background:#081726;color:var(--muted)" class="border" placeholder="Enter Your Email">
             <label style="display:block;margin-top:8px">Message</label>
-            <textarea name="msg" rows="4" style="width:100%;padding:10px;border-radius:8px;border:none;background:#081726;color:var(--muted)"></textarea>
-            <button type="submit" style="margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--accent);border:none;font-weight:700">Send</button>
+            <textarea name="msg" rows="4"
+              style="width:100%;padding:10px;border-radius:8px;background:#081726;color:var(--muted)"
+              class="border" placeholder="Enter Your Message"></textarea>
+            <button type="submit"
+              style="margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--accent);font-weight:700">Send</button>
             <div id="qcRes" style="margin-top:8px;font-size:13px;color:#9fc7da"></div>
           </form>
         </div>
 
         <div class="card" style="margin-top:12px">
-          <h3 style="margin:0;color:white">Map (placeholder)</h3>
-          <div class="map" style="margin-top:8px">Map placeholder — replace with embedded map if needed</div>
+          <h3 style="margin:0;color:white">Map </h3>
+          <div class="map" style="margin-top:8px; padding: 40px;"><iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3620.2695025474453!2d67.0011!3d24.8607!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33e93d7d334c1%3A0x9d678efcb3b547ea!2sKarachi%2C%20Pakistan!5e0!3m2!1sen!2s!4v1709382342345!5m2!1sen!2s"
+              width="400" height="220" style="border:0;" allowfullscreen="" loading="lazy">
+            </iframe></div>
         </div>
       </div>
     </div>
@@ -77,11 +156,12 @@
 
   <script>
     document.getElementById('yr4').textContent = new Date().getFullYear();
-    document.getElementById('quickContact').addEventListener('submit', function(e){
+    document.getElementById('quickContact').addEventListener('submit', function (e) {
       e.preventDefault();
       document.getElementById('qcRes').textContent = 'Message sent (demo). Dr. David will contact you soon.';
       this.reset();
     });
   </script>
 </body>
+
 </html>
